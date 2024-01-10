@@ -30,3 +30,26 @@ To https://github.com/mcuee/libftdi.git
  * [new branch]      libftdi-0.x -> libftdi-0.x
  * [new branch]      staging -> staging
 ```
+
+Another way:
+https://docs.github.com/en/repositories/creating-and-managing-repositories/duplicating-a-repository#mirroring-a-repository
+```
+C:\work\libusb> git clone --bare git://developer.intra2net.com/libftdi libftdi_mirror
+Cloning into bare repository 'libftdi_mirror'...
+remote: Counting objects: 4438, done.
+remote: Compressing objects: 100% (2675/2675), done.
+Receiving objects: 100% (4438/4438), 1.31 MiB | 402.00 KiB/s, done.
+
+Resolving deltas: 100% (2977/2977), done.
+C:\work\libusb> cd .\libftdi_mirror\
+C:\work\libusb\libftdi_mirror [BARE:master]> git push --mirror https://github.com/mcuee/libftdi.git
+Enumerating objects: 11, done.
+Counting objects: 100% (11/11), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (6/6), 608 bytes | 608.00 KiB/s, done.
+Total 6 (delta 4), reused 4 (delta 2), pack-reused 0
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+To https://github.com/mcuee/libftdi.git
+   abd19b7..de9f01e  master -> master
+```
